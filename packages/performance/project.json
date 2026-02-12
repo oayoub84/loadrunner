@@ -8,7 +8,7 @@
     "e2e": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx cucumber-js -c packages/performance/cucumber.js"
+        "command": "TS_NODE_PROJECT=packages/performance/tsconfig.json npx cucumber-js -c packages/performance/cucumber.js"
       }
     },
     "build": {
