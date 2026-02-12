@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "loadrunner": {
+      "factory": "./src/generators/loadrunner/loadrunner",
+      "schema": "./src/generators/loadrunner/schema.json",
+      "description": "loadrunner generator"
+    }
+  }
+}

@@ -8,10 +8,15 @@
     "noImplicitOverride": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "noPropertyAccessFromIndexSignature": true
+    "noPropertyAccessFromIndexSignature": true,
+    "types": [
+      "node"
+    ]
   },
   "files": [],
-  "include": [],
+  "include": [
+    "step-definitions/**/*.ts"
+  ],
   "references": [
     {
       "path": "./tsconfig.lib.json"

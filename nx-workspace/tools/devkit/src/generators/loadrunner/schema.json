@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "Loadrunner",
+  "title": "",
+  "type": "object",
+  "properties": {
+    "harPath": {
+      "type": "string",
+      "description": "Path to the HAR file to convert",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "What is the path to the HAR file?"
+    },
+    "outputDir": {
+      "type": "string",
+      "description": "Directory where the LoadRunner script will be generated",
+      "default": "dist/loadrunner"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the generated project (unused but required by schema for now)",
+      "default": "loadrunner-script"
+    }
+  },
+  "required": [
+    "harPath"
+  ]
+}
