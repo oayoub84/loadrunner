@@ -1,0 +1,30 @@
+{
+  "name": "performance",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/performance/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx cucumber-js",
+        "cwd": "packages/performance"
+      }
+    },
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/packages/performance",
+        "main": "packages/performance/src/index.ts",
+        "tsConfig": "packages/performance/tsconfig.lib.json",
+        "assets": [
+          "packages/performance/*.md"
+        ]
+      }
+    }
+  }
+}
