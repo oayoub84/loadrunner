@@ -8,15 +8,12 @@ let context: BrowserContext;
 let page: Page;
 
 Before(async () => {
-    // process.cwd() is packages/performance, so we need to go up two levels to get to workspace root
-    const workspaceRoot = path.resolve(process.cwd(), '../../');
     const harRelativePath = 'dist/har/example.har';
-    const harAbsolutePath = path.join(workspaceRoot, harRelativePath);
 
     browser = await chromium.launch({ headless: true });
     context = await browser.newContext({
         recordHar: {
-            path: harAbsolutePath,
+            path: harRelativePath,
         }
     });
 

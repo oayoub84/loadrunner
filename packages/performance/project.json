@@ -8,8 +8,7 @@
     "e2e": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx cucumber-js",
-        "cwd": "packages/performance"
+        "command": "npx cucumber-js -c packages/performance/cucumber.js"
       }
     },
     "build": {
