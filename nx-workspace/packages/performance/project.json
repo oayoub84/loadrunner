@@ -1,8 +1,8 @@
 {
   "name": "performance",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "packages/performance/src",
-  "projectType": "library",
+  "sourceRoot": "packages/performance",
+  "projectType": "application",
   "tags": [],
   "targets": {
     "e2e": {

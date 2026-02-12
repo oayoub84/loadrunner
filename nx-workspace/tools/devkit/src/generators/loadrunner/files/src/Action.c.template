@@ -1,0 +1,16 @@
+Action()
+{
+<% steps.forEach((step) => { %>
+	web_custom_request("<%= step.stepName %>",
+		"URL=<%= step.url %>",
+		"Method=<%= step.method %>",
+		"Resource=0",
+		"RecContentType=text/html",
+		"Referer=",
+		"Snapshot=<%= step.snapshot %>",
+		"Mode=HTML",
+		LAST);
+
+<% }); %>
+	return 0;
+}
