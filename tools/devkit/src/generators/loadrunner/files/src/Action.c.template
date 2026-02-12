@@ -1,16 +1,21 @@
 Action()
 {
-<% steps.forEach((step) => { %>
-	web_custom_request("<%= step.stepName %>",
-		"URL=<%= step.url %>",
-		"Method=<%= step.method %>",
+<% actions.forEach((action) => { %>
+  <% if (action.type === 'transaction_start') { %>
+	lr_start_transaction("<%= action.name %>");
+  <% } else if (action.type === 'transaction_end') { %>
+	lr_end_transaction("<%= action.name %>", LR_AUTO);
+  <% } else if (action.type === 'request') { %>
+	web_custom_request("<%= action.stepName %>",
+		"URL=<%= action.url %>",
+		"Method=<%= action.method %>",
 		"Resource=0",
 		"RecContentType=text/html",
 		"Referer=",
-		"Snapshot=<%= step.snapshot %>",
+		"Snapshot=<%= action.snapshot %>",
 		"Mode=HTML",
 		LAST);
-
+  <% } %>
 <% }); %>
 	return 0;
 }

@@ -1,4 +1,4 @@
-import { Given, When, Then, After, Before } from '@cucumber/cucumber';
+import { Given, When, Then, After, Before, BeforeStep, AfterStep } from '@cucumber/cucumber';
 import { chromium, Browser, BrowserContext, Page, expect } from '@playwright/test';
 import * as path from 'path';
 import { execSync } from 'child_process';
@@ -18,6 +18,24 @@ Before(async () => {
     });
 
     page = await context.newPage();
+});
+
+BeforeStep(async ({ pickleStep }) => {
+    if (page) {
+        const stepName = pickleStep.text;
+        await page.evaluate(async (name) => {
+            await fetch(`http://transaction-marker/start?name=${encodeURIComponent(name)}`).catch(() => { });
+        }, stepName);
+    }
+});
+
+AfterStep(async ({ pickleStep }) => {
+    if (page) {
+        const stepName = pickleStep.text;
+        await page.evaluate(async (name) => {
+            await fetch(`http://transaction-marker/end?name=${encodeURIComponent(name)}`).catch(() => { });
+        }, stepName);
+    }
 });
 
 After(async () => {
