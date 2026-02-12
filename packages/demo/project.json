@@ -34,7 +34,8 @@
       },
       "configurations": {
         "development": {
-          "buildTarget": "demo:build:development"
+          "buildTarget": "demo:build:development",
+          "inspect": false
         },
         "production": {
           "buildTarget": "demo:build:production"

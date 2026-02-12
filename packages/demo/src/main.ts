@@ -10,6 +10,19 @@ const app = express();
 // Serve static files from the 'assets' directory
 app.use(express.static(path.join(__dirname, 'assets')));
 
+// Explicit routes for pages
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'assets', 'index.html'));
+});
+
+app.get('/properties', (req, res) => {
+  res.sendFile(path.join(__dirname, 'assets', 'properties.html'));
+});
+
+app.get('/contact', (req, res) => {
+  res.sendFile(path.join(__dirname, 'assets', 'contact.html'));
+});
+
 // API endpoint for properties
 app.get('/api/properties', (req, res) => {
   const properties = [
@@ -59,6 +72,6 @@ app.get('/api/properties', (req, res) => {
 
 const port = process.env.PORT || 3000;
 const server = app.listen(port, () => {
-  console.log(`Listening at http://localhost:${port}`);
+  // console.log(`Listening at http://localhost:${port}`);
 });
 server.on('error', console.error);
