@@ -20,23 +20,19 @@ Before(async () => {
     page = await context.newPage();
 });
 
-BeforeStep(async ({ pickleStep }) => {
-    if (page) {
-        const stepName = pickleStep.text;
-        await page.evaluate(async (name) => {
-            await fetch(`http://transaction-marker/start?name=${encodeURIComponent(name)}`).catch(() => { });
-        }, stepName);
-    }
-});
 
-AfterStep(async ({ pickleStep }) => {
+async function transaction<T>(name: string, action: () => Promise<T>): Promise<T> {
     if (page) {
-        const stepName = pickleStep.text;
-        await page.evaluate(async (name) => {
-            await fetch(`http://transaction-marker/end?name=${encodeURIComponent(name)}`).catch(() => { });
-        }, stepName);
+        await page.request.get(`http://transaction-marker/start?name=${encodeURIComponent(name)}`).catch(() => { });
     }
-});
+    try {
+        return await action();
+    } finally {
+        if (page) {
+            await page.request.get(`http://transaction-marker/end?name=${encodeURIComponent(name)}`).catch(() => { });
+        }
+    }
+}
 
 After(async () => {
     if (context) {
@@ -62,9 +58,13 @@ Given('I open the browser', async () => {
 });
 
 When('I navigate to {string}', async (url: string) => {
-    await page.goto(url);
+    await transaction(`I navigate to ${url}`, async () => {
+        await page.goto(url);
+    });
 });
 
 Then('the page title should verify {string}', async (title: string) => {
-    await expect(page).toHaveTitle(title);
+    await transaction(`Verify title ${title}`, async () => {
+        await expect(page).toHaveTitle(title);
+    });
 });
